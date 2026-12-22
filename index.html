@@ -91,7 +91,11 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .cell strong{display:block;font-size:18px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums lining-nums}
 .cell .sub{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:2px}
 .cell.name strong{font-size:20px}
-.d-body{padding:0 0 26px;max-width:64ch}
+.d-body{padding:0 0 26px}
+.d-body > p,.d-body > ul{max-width:64ch}
+.chart{display:block;margin:6px 0 16px;max-width:760px}
+.chart img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.footnote{margin:18px 0 0;font-size:14px;color:var(--muted);max-width:64ch}
 .d-body p{margin:0 0 12px}
 .d-body ul{margin:0 0 14px;padding-left:1.1em}
 .d-body li{margin-bottom:6px}
@@ -189,6 +193,7 @@ footer{padding:28px 0 44px;border-top:1px solid var(--rule);font-size:14px;color
     <nav aria-label="Sections">
       <ul class="toc">
         <li><a href="#work">Projects</a></li>
+        <li><a href="#quant">Quant projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#coursework">Coursework</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -281,6 +286,75 @@ footer{padding:28px 0 44px;border-top:1px solid var(--rule);font-size:14px;color
   </details>
 </section>
 
+<section class="sec" id="quant">
+  <h2>Quant projects</h2>
+  <div class="sheet-head" aria-hidden="true"><span>Project</span><span>Scale</span><span>Result</span><span></span></div>
+
+  <details class="deal">
+    <summary>
+      <span class="cell name"><strong>Sharpe ratio dashboard</strong><span class="sub">Python, six US-listed assets, Dec 2021 to Dec 2026</span></span>
+      <span class="cell size"><strong>6 assets</strong><span class="sub">1,255 trading days of adjusted prices</span></span>
+      <span class="cell res"><strong>NVDA 0.78 Sharpe</strong><span class="sub">with a 64% drawdown along the way</span></span>
+    </summary>
+    <div class="d-body">
+      <p>Which of the S&amp;P 500, bonds, Nvidia, JPMorgan, Coca-Cola and gold earned the most return per unit of risk? Nvidia ranked first on both return and Sharpe, but holding it meant sitting through a 64% fall. Coca-Cola earned 13.2% a year with a worst drop of only 17%, the best Calmar ratio of the six, and the S&amp;P 500 ranked fifth. With five years of data the standard error of a Sharpe ratio is about 0.45, so the top four can't really be told apart.</p>
+      <a class="chart" href="quant-projects/01_sharpe_dashboard/outputs/risk_return_and_sharpe.png" target="_blank" rel="noopener"><img src="quant-projects/01_sharpe_dashboard/outputs/risk_return_and_sharpe.png" alt="Risk versus return scatter and ranked Sharpe ratios for SPY, AGG, NVDA, JPM, KO and GLD" loading="lazy"></a>
+      <ul>
+        <li>Compound annual return, volatility, Sharpe, Sortino, maximum drawdown and Calmar, each written as a separate function and tested against hand calculations.</li>
+        <li>Risk-free rate of 3.96%, the average 3-month Treasury bill rate from FRED over the same five years.</li>
+        <li>Exports a ranked scorecard to Excel, with the assumptions on their own tab.</li>
+      </ul>
+      <div class="files">
+        <a class="file-btn" href="https://github.com/ShreyasM04/ShreyasM04.github.io/tree/main/quant-projects/01_sharpe_dashboard" target="_blank" rel="noopener">Code</a>
+        <a class="file-btn" href="quant-projects/01_sharpe_dashboard/outputs/scorecard.xlsx" download>Excel scorecard</a>
+        <a class="file-btn" href="quant-projects/01_sharpe_dashboard/outputs/equity_and_drawdown.png" target="_blank" rel="noopener">Growth and drawdown chart</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="deal">
+    <summary>
+      <span class="cell name"><strong>Efficient frontier optimiser</strong><span class="sub">Python and SciPy, same six assets</span></span>
+      <span class="cell size"><strong>20,000 portfolios</strong><span class="sub">plus an optimiser and an out-of-sample test</span></span>
+      <span class="cell res"><strong>0.65 vs 0.84</strong><span class="sub">Out-of-sample Sharpe, optimiser vs equal weight</span></span>
+    </summary>
+    <div class="d-body">
+      <p>Over the full five years the best long-only mix had a Sharpe of 1.14, against 0.92 for equal weight. That result is in sample, so I tested it properly: optimise on the first three years only, then hold those weights for the last two. Trained on Dec 2021 to Dec 2024, the optimiser put 57% in gold, 27% in Nvidia and 16% in JPMorgan. Over Dec 2024 to Dec 2026 that mix returned more than equal weight, 19.1% against 16.3% a year, but with far more risk, so its Sharpe was 0.65 against 0.84 and its worst drawdown 28% against 16%. The optimiser lost to equal weight on data it hadn't seen, because it loaded up on what had worked in the training window.</p>
+      <a class="chart" href="quant-projects/02_efficient_frontier/outputs/efficient_frontier.png" target="_blank" rel="noopener"><img src="quant-projects/02_efficient_frontier/outputs/efficient_frontier.png" alt="20,000 random portfolios coloured by Sharpe ratio, with the efficient frontier, maximum Sharpe and minimum volatility portfolios" loading="lazy"></a>
+      <ul>
+        <li>Scores 20,000 random portfolios in one vectorised step, then solves for the maximum Sharpe and minimum volatility portfolios and the full frontier with SciPy.</li>
+        <li>In-sample maximum Sharpe mix: Coca-Cola 42%, gold 30%, Nvidia 15%, JPMorgan 12%.</li>
+        <li>Tested that the out-of-sample weights never see the test window, and that the optimiser beats every random portfolio.</li>
+      </ul>
+      <div class="files">
+        <a class="file-btn" href="https://github.com/ShreyasM04/ShreyasM04.github.io/tree/main/quant-projects/02_efficient_frontier" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="deal">
+    <summary>
+      <span class="cell name"><strong>Monte Carlo price simulator</strong><span class="sub">JPMorgan Chase, Geometric Brownian Motion</span></span>
+      <span class="cell size"><strong>10,000 paths</strong><span class="sub">One year ahead from $305.93</span></span>
+      <span class="cell res"><strong>$240 to $540</strong><span class="sub">Middle 90% of simulated prices a year out</span></span>
+    </summary>
+    <div class="d-body">
+      <p>A single price target says almost nothing, so this simulates a range. From $305.93 on December 21, 2026, the middle 90% of simulated JPMorgan prices a year out runs from $240 to $540, with a 25% chance of ending below today's price. One-year 95% value at risk is $65.61 a share. The catch is the drift: five years of history put it at 19.0% a year, with a standard error of 11.0%. With the same volatility and zero drift, the chance of ending below today rises to 55%. The width of the band is trustworthy; its centre is not.</p>
+      <a class="chart" href="quant-projects/03_monte_carlo/outputs/monte_carlo_bands.png" target="_blank" rel="noopener"><img src="quant-projects/03_monte_carlo/outputs/monte_carlo_bands.png" alt="JPMorgan price history with 10,000 simulated one-year paths and the 5th to 95th percentile band" loading="lazy"></a>
+      <ul>
+        <li>Drift and volatility estimated from log returns, with the correction that separates the mean path from the median path.</li>
+        <li>All 10,000 paths generated in one vectorised array, checked against the closed-form mean and median.</li>
+        <li>Added value at risk, expected shortfall and a drift sensitivity at 0%, 8% and the historical 19%.</li>
+      </ul>
+      <div class="files">
+        <a class="file-btn" href="https://github.com/ShreyasM04/ShreyasM04.github.io/tree/main/quant-projects/03_monte_carlo" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+  </details>
+
+  <p class="footnote">Built on a public quant project guide, run on live Yahoo Finance and FRED data, and extended with an out-of-sample test, value at risk and a drift sensitivity. Code and 23 automated tests are <a href="https://github.com/ShreyasM04/ShreyasM04.github.io/tree/main/quant-projects" target="_blank" rel="noopener">on GitHub</a>. Educational, not investment advice.</p>
+</section>
+
 <section class="sec" id="experience">
   <h2>Experience</h2>
 
@@ -358,7 +432,7 @@ footer{padding:28px 0 44px;border-top:1px solid var(--rule);font-size:14px;color
   <h2>Skills</h2>
   <dl class="skills">
     <dt>Modelling</dt>
-    <dd>LBO and returns analysis, EPS accretion and dilution, DCF and sum of the parts, three-statement models, comps on EV/EBITDA and EV/Revenue, ROIC and WACC, debt sizing and covenants, scenario and sensitivity analysis</dd>
+    <dd>LBO and returns analysis, EPS accretion and dilution, DCF and sum of the parts, three-statement models, comps on EV/EBITDA and EV/Revenue, ROIC and WACC, debt sizing and covenants, scenario and sensitivity analysis, portfolio optimisation, Monte Carlo simulation, value at risk</dd>
     <dt>Tools</dt>
     <dd>Excel, PowerPoint, Python</dd>
     <dt>Credentials</dt>
