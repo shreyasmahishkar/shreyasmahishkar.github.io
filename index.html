@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shreyas Mahishkar | Finance Portfolio</title>
+<meta name="description" content="Shreyas Mahishkar: finance portfolio with LBO, M&amp;A and valuation models.">
+<link rel="canonical" href="https://shreyasm04.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shreyas Mahishkar | Finance Portfolio">
+<meta property="og:description" content="LBO, M&amp;A and valuation models: dESCO, Verizon and Vodafone, SpaceX, and research on weather and markets.">
+<meta property="og:url" content="https://shreyasm04.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314213A'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23D9B86A'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --side:#14213A; --side-ink:#EEF1F5; --side-muted:#A7B1C0; --side-rule:#2B3B58;
+  --paper:#F8F8F6; --ink:#1A2230; --muted:#5D6675; --rule:#DCE0E5; --hover:#F0F1EE;
+  --brass:#9C7A2E; --brass-light:#D9B86A;
+  --font:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--paper);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --side:#0B1322; --side-ink:#E6E9EE; --side-muted:#8E99AA; --side-rule:#1F2C43;
+    --paper:#10161F; --ink:#E4E8EE; --muted:#9AA3B1; --rule:#263142; --hover:#161E29;
+    --brass:#D3AF5F; --brass-light:#D3AF5F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --side:#0B1322; --side-ink:#E6E9EE; --side-muted:#8E99AA; --side-rule:#1F2C43;
+  --paper:#10161F; --ink:#E4E8EE; --muted:#9AA3B1; --rule:#263142; --hover:#161E29;
+  --brass:#D3AF5F; --brass-light:#D3AF5F;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;font-variant-numeric:lining-nums}
+[hidden]{display:none !important}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:5}
+.skip:focus{top:12px}
+
+.layout{display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr)}
+
+/* Sidebar */
+.side{background:var(--side);color:var(--side-ink)}
+.side-in{position:sticky;top:0;max-height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:26px;padding:48px 40px 40px max(40px,env(safe-area-inset-left,0px))}
+.photo{width:92px;height:112px;object-fit:cover;border-radius:3px;border:1px solid var(--side-rule)}
+.who h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-0.015em}
+.role{margin:10px 0 0;color:var(--brass-light);font-weight:500;font-size:16px}
+.bio{margin:14px 0 0;color:var(--side-muted);font-size:15.5px;line-height:1.55}
+.glance{margin:0;padding-top:20px;border-top:1px solid var(--side-rule)}
+.glance dt{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--brass-light);margin:16px 0 0}
+.glance dt:first-child{margin-top:0}
+.glance dd{margin:3px 0 0;font-size:15px;line-height:1.45;color:var(--side-ink)}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15.5px;font-weight:500}
+.contact-list a{text-decoration:none;border-bottom:1px solid var(--side-rule)}
+.contact-list a:hover{border-bottom-color:var(--brass-light)}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--side-rule)}
+.toc a{display:block;padding:9px 0 9px 14px;border-bottom:1px solid var(--side-rule);color:var(--side-muted);text-decoration:none;font-size:15px;position:relative}
+.toc a:hover{color:var(--side-ink)}
+.toc a[aria-current="true"]{color:var(--side-ink)}
+.toc a[aria-current="true"]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--brass-light)}
+.side-foot{margin-top:auto;color:var(--side-muted);font-size:14px;line-height:1.5}
+
+/* Content */
+.content{padding:0 clamp(24px,6vw,84px) 0;max-width:880px}
+.sec{padding:64px 0;border-top:1px solid var(--rule)}
+.sec:first-child{border-top:0}
+.sec h2{margin:0 0 24px;font-size:27px;font-weight:700;letter-spacing:-0.01em;line-height:1.2}
+.intro{margin:8px 0 28px;color:var(--muted);max-width:60ch}
+
+/* Deal sheet */
+.sheet-head{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr) 22px;gap:20px;padding:0 0 8px;border-bottom:2px solid var(--ink);font-size:13.5px;font-weight:600;color:var(--muted)}
+.deal{border-bottom:1px solid var(--rule)}
+.deal summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr) 22px;gap:20px;align-items:start;padding:18px 0}
+.deal summary::-webkit-details-marker{display:none}
+.deal summary:hover{background:var(--hover);box-shadow:-12px 0 0 var(--hover),12px 0 0 var(--hover)}
+.deal summary::after{content:"";width:9px;height:9px;margin-top:9px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);justify-self:end}
+.deal[open] summary::after{transform:rotate(-135deg);margin-top:13px}
+.cell strong{display:block;font-size:18px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums lining-nums}
+.cell .sub{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.cell.name strong{font-size:20px}
+.d-body{padding:0 0 26px;max-width:64ch}
+.d-body p{margin:0 0 12px}
+.d-body ul{margin:0 0 14px;padding-left:1.1em}
+.d-body li{margin-bottom:6px}
+.d-body li::marker{color:var(--brass)}
+.file-btn{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:3px;padding:8px 14px;cursor:pointer}
+.file-btn:hover{background:var(--ink);color:var(--paper)}
+a.file-btn{display:inline-block;text-decoration:none}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+
+/* Experience */
+.job{padding:22px 0;border-bottom:1px solid var(--rule)}
+.job:first-of-type{border-top:2px solid var(--ink)}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px}
+.job-top h3{margin:0;font-size:20px;font-weight:600}
+.job-top span{color:var(--muted);font-size:15.5px}
+.job ul{margin:10px 0 0;padding-left:1.1em}
+.job li{margin-bottom:5px;max-width:64ch}
+.job li::marker{color:var(--brass)}
+
+/* Coursework */
+.courses{border-top:2px solid var(--ink)}
+.course{display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.course > p{color:var(--ink) !important;font-size:16.5px !important}
+.course .desc{color:var(--ink);font-size:16.5px}
+.course-files{margin-top:12px}
+.course .code{font-size:13.5px;font-weight:600;color:var(--brass);margin:0}
+.course h3{margin:3px 0 4px;font-size:18px;font-weight:600;line-height:1.35}
+.course p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.55}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0;border-top:2px solid var(--ink)}
+.skills dt,.skills dd{margin:0;padding:14px 0;border-bottom:1px solid var(--rule)}
+.skills dt{font-weight:600}
+.skills dd{color:var(--ink)}
+
+/* Closing */
+.closing p{max-width:60ch}
+.mail{display:inline-block;font-size:clamp(22px,3vw,30px);font-weight:600;margin-top:4px;text-decoration-color:var(--brass);word-break:break-word}
+footer{padding:28px 0 44px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+
+@media (max-width:900px){
+  :root{background:var(--side)}
+  .layout{grid-template-columns:1fr}
+  .side-in{position:static;max-height:none;padding:44px 24px 32px;gap:24px}
+  .toc{display:flex;flex-wrap:wrap;gap:0 20px;border-top:0}
+  .toc a{padding:4px 0;border-bottom:0}
+  .toc a[aria-current="true"]::before{display:none}
+  .side-foot{margin-top:0}
+  .content{max-width:none;background:var(--paper);padding:0 24px}
+  footer{margin:0 -24px;padding:28px 24px 44px;background:var(--paper)}
+}
+@media (max-width:640px){
+  .sheet-head{display:none}
+  .deal summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 22px;gap:12px 16px}
+  .cell.name{grid-column:1 / -2}
+  .cell.size{grid-column:1}
+  .cell.res{grid-column:2}
+  .deal summary::after{grid-column:3;grid-row:1}
+  .cell.size::before,.cell.res::before{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .cell.size::before{content:"Size"}
+  .cell.res::before{content:"Result"}
+  .course{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+  .skills dt{padding-bottom:0;border-bottom:0}
+  .skills dd{padding-top:2px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+
+<aside class="side">
+  <div class="side-in">
+    <img id="photo" class="photo" alt="" hidden>
+    <div class="who">
+      <h1 data-name>Shreyas Mahishkar</h1>
+      <p class="role">Finance, M&amp;A and valuation</p>
+      <p class="bio">BBA in Finance at the University of Toronto Scarborough, graduating December 2026.</p>
+    </div>
+    <dl class="glance">
+      <dt>Experience</dt>
+      <dd>Toyota Financial Services, Remarketing and Leasing Intern</dd>
+      <dt>Consulting</dt>
+      <dd>HP, Vectorgram and Campus Safety</dd>
+      <dt>Skills</dt>
+      <dd>LBO, M&amp;A and valuation modelling in Excel, PowerPoint and Python</dd>
+    </dl>
+    <ul class="contact-list">
+      <li><a data-link="email">Email</a></li>
+      <li><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a data-link="resume" target="_blank" rel="noopener">Résumé</a></li>
+    </ul>
+    <nav aria-label="Sections">
+      <ul class="toc">
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#coursework">Coursework</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </nav>
+    <p class="side-foot">Based in Toronto. Open to Vancouver, New York and California.</p>
+  </div>
+</aside>
+
+<main class="content" id="main">
+
+<section class="sec" id="work">
+  <h2>Projects</h2>
+  <div class="sheet-head" aria-hidden="true"><span>Project</span><span>Scale</span><span>Result</span><span></span></div>
+
+  <details class="deal">
+    <summary>
+      <span class="cell name"><strong>dESCO, LLC</strong><span class="sub">Leveraged buyout, MGFD15 Private Equity, Group 8</span></span>
+      <span class="cell size"><strong>$18.0M</strong><span class="sub">Entry EV at 6.0x adjusted EBITDA</span></span>
+      <span class="cell res"><strong>22.8% IRR</strong><span class="sub">2.80x MOIC, base case</span></span>
+    </summary>
+    <div class="d-body">
+      <p>Field service software for small HVAC, plumbing and electrical contractors, with 68% recurring revenue and a 41% margin. Presented in class as Highland Creek Partners.</p>
+      <ul>
+        <li>Built the LBO model: a units-times-price revenue build tied to the 2011 to 2015 actuals, full three statements, and base, upside and downside cases running side by side.</li>
+        <li>Ran all ten lender packages through the debt schedule and covenant test, and picked the highest-return one that never breaks its 1.25x fixed charge covenant, giving up 8.6 points of IRR to keep control in a bad year.</li>
+        <li>Valued the business on both EV/Revenue and EV/EBITDA against 2015 software deal data.</li>
+        <li>Presented the financial performance, revenue build, earnings and deleveraging slides, and drafted the written Q&amp;A. The team bid $18.0M all-cash as a pre-emptive offer ahead of the seller's planned auction.</li>
+      </ul>
+      <div class="files"><a class="file-btn" href="files/dESCO_LBO_Model.xlsx" download>Excel model</a></div>
+    </div>
+  </details>
+
+  <details class="deal">
+    <summary>
+      <span class="cell name"><strong>Verizon and Vodafone</strong><span class="sub">M&amp;A analysis, MGFD50 group project</span></span>
+      <span class="cell size"><strong>$130B</strong><span class="sub">Buyout of Vodafone's 45% of Verizon Wireless</span></span>
+      <span class="cell res"><strong>15.0% dilutive</strong><span class="sub">Year 1 EPS, yet ROIC above WACC every year</span></span>
+    </summary>
+    <div class="d-body">
+      <p>Our question: was $130B a good use of capital? The deal cut Verizon's EPS by 15% in year one and was still dilutive in year three, but it gave Verizon 100% of its best cash flows, funded largely by a record $49B bond sale near the bottom of the rate cycle. Our answer was yes.</p>
+      <ul>
+        <li>Three-year EPS accretion and dilution model: 1,274M new shares to Vodafone, the extra 45% of wireless earnings, after-tax interest on the new bonds, synergies, step-up amortization and integration costs, with a synergy and growth sensitivity.</li>
+        <li>A no-deal counterfactual DCF, and what $5B, $10B or $20B of buybacks or debt paydown would have done instead.</li>
+        <li>ROIC against WACC from 2011 to 2018, and how the funding changed Verizon's capital structure.</li>
+        <li>Built with Akul Veauli, Maaz Badshah and Noppharada Suwannuraks from 10-K filings, Bloomberg, PitchBook and FRED.</li>
+      </ul>
+      <div class="files">
+        <a class="file-btn" href="files/Verizon_Vodafone_MA_Model.xlsx" download>Excel model</a>
+        <a class="file-btn" href="files/Verizon_Vodafone_Merger_Report.pdf" target="_blank" rel="noopener">Written report</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="deal">
+    <summary>
+      <span class="cell name"><strong>SpaceX</strong><span class="sub">Independent valuation, June 2026, before the IPO</span></span>
+      <span class="cell size"><strong>$1.75T</strong><span class="sub">Valuation at the June 2026 IPO</span></span>
+      <span class="cell res"><strong>~$0.3T</strong><span class="sub">What near-term cash flows support</span></span>
+    </summary>
+    <div class="d-body">
+      <p>I wanted to see how a company gets to a trillion-dollar valuation without public financials, so I built my own. A DCF supports about $0.3T, a sum of the parts on segment multiples about $0.24T, and peer multiples between $0.17T and $0.62T, against $1.25T at the xAI merger and about $1.75T when it listed. The gap is the finding: most of the price pays for Starship economics, Starlink's long-run scale and the AI bet, not for today's cash flows. I do see a credible path for intrinsic value to pass $1T somewhere around 2035 to 2040 if those bets start producing revenue.</p>
+      <ul>
+        <li>Starlink, Launch and AI valued as separate businesses, with every input sourced.</li>
+        <li>Three methods side by side, so no single assumption carries the answer.</li>
+        <li>A written report on where the valuation came from and what could break it.</li>
+      </ul>
+      <div class="files">
+        <a class="file-btn" href="files/SpaceX_Valuation_Model.xlsx" download>Excel model</a>
+        <a class="file-btn" href="files/SpaceX_Valuation_Report.docx" download>Written report</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="deal">
+    <summary>
+      <span class="cell name"><strong>Weather and the stock market</strong><span class="sub">Research paper, MGFD40 Investor Psychology</span></span>
+      <span class="cell size"><strong>51 events</strong><span class="sub">Storms, floods and wildfires in four cities</span></span>
+      <span class="cell res"><strong>~30% lower volume</strong><span class="sub">On the TSX after a storm; no reliable return effect</span></span>
+    </summary>
+    <div class="d-body">
+      <p>Does weather move markets by changing investors' mood? Bad weather did not reliably move returns in any city, but TSX trading volume fell roughly 30% below normal on the day of a storm and the day after. There was no effect on the NYSE, whose investors are spread around the world.</p>
+      <ul>
+        <li>My part: proposed the bad-weather event studies, wrote that hypothesis and its literature review, and built most of the Python code for the returns tests.</li>
+        <li>Built custom indices of 20 locally headquartered stocks each for New York and Los Angeles to test for local effects.</li>
+        <li>Teammates built a sunshine mood index and a long-short strategy on it, and led the volume tests.</li>
+      </ul>
+      <div class="files"><a class="file-btn" href="files/Weather_Moves_the_Market.pdf" target="_blank" rel="noopener">Research paper</a></div>
+    </div>
+  </details>
+</section>
+
+<section class="sec" id="experience">
+  <h2>Experience</h2>
+
+  <article class="job">
+    <div class="job-top"><h3>Toyota Financial Services</h3><span>Remarketing and Leasing Intern</span></div>
+    <ul>
+      <li>Priced end-of-lease vehicles using depreciation models and historical sales data to guide remarketing decisions.</li>
+      <li>Managed the lease-end process on more than 400 contracts, coordinating dealers and customers so disposition decisions landed on time.</li>
+      <li>Handled 50+ dealer and customer interactions a day.</li>
+      <li>Recommended lease-end solutions to dealerships using standard procedures and the outcomes of past cases.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-top"><h3>HP</h3><span>Consultant, Business Development</span></div>
+    <ul>
+      <li>Researched the company and industry to scope how Agile project management could work in business development.</li>
+      <li>Wrote and presented the report on Agile's effectiveness and how to implement it.</li>
+      <li>Recommended a rollout with potential to raise productivity by up to 25%, and started the change in how the team runs projects.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-top"><h3>Vectorgram</h3><span>Consultant, Market Entry</span></div>
+    <ul>
+      <li>Ran the company's financial analysis across multiple financial variables.</li>
+      <li>Sized the market using consumer income data, the Gini coefficient and poverty rates.</li>
+      <li>Worked out a breakeven price from a full cost breakdown and true economic value calculation.</li>
+      <li>Wrote the launch plan using integrated marketing communications and the 5Ms, with data collection modules to track market penetration.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-top"><h3>Campus Safety</h3><span>Consultant, Leadership and Training</span></div>
+    <ul>
+      <li>Researched leadership practices in policing to find what drives training effectiveness.</li>
+      <li>Built prototype training materials from employee interviews and ride-along observations.</li>
+      <li>Designed frameworks to measure training outcomes.</li>
+      <li>Presented recommendations and an implementation plan to campus safety leadership.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="sec" id="coursework">
+  <h2>Coursework</h2>
+  <div class="courses">
+    <article class="course">
+      <div>
+        <p class="code">MGFD15</p>
+        <h3>Private Equity</h3>
+      </div>
+      <p>LBO modelling, debt structuring and returns. I built the model and presented the financials for the dESCO buyout pitch.</p>
+    </article>
+    <article class="course">
+      <div>
+        <p class="code">MGFD50</p>
+        <h3>Mergers and Acquisitions</h3>
+      </div>
+      <p>Deal valuation, accretion and dilution, and capital allocation. Co-built the Verizon and Vodafone analysis.</p>
+    </article>
+    <article class="course">
+      <div>
+        <p class="code">MGFD40</p>
+        <h3>Investor Psychology and Behavioural Finance</h3>
+      </div>
+      <div>
+        <p class="desc">Behavioural finance and empirical testing in Python. Co-wrote the weather and markets paper, and on my own built a ten-stock analysis covering CAPM betas, Sharpe ratios, return predictability and an event study on RTX's buyback announcement.</p>
+        <div class="files course-files"><a class="file-btn" href="files/MGFD40_Python_Market_Analysis.html" target="_blank" rel="noopener">View notebook</a> <a class="file-btn" href="files/MGFD40_Python_Market_Analysis.ipynb" download>Notebook file</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Modelling</dt>
+    <dd>LBO and returns analysis, EPS accretion and dilution, DCF and sum of the parts, three-statement models, comps on EV/EBITDA and EV/Revenue, ROIC and WACC, debt sizing and covenants, scenario and sensitivity analysis</dd>
+    <dt>Tools</dt>
+    <dd>Excel, PowerPoint, Python</dd>
+    <dt>Credentials</dt>
+    <dd>Preparing for CFA Level I</dd>
+  </dl>
+</section>
+
+<section class="sec closing" id="contact">
+  <h2>Contact</h2>
+  <p>I'm looking for analyst roles in M&amp;A advisory, private equity, corporate development and FP&amp;A after I graduate in December.<span data-needs="email"> Email is the fastest way to reach me.</span></p>
+  <a class="mail" data-link="email" data-email-text></a>
+</section>
+
+<footer>© 2026 <span data-name>Shreyas Mahishkar</span></footer>
+</main>
+</div>
+
+<script>
+/* Edit these and the whole page updates. Leave a value empty to hide that link. */
+const CONFIG = {
+  name: "Shreyas Mahishkar",
+  email: "",
+  linkedin: "",
+  github: "https://github.com/ShreyasM04",
+  photo: "",
+  resume: ""
+};
+
+(function applyConfig(){
+  document.querySelectorAll("[data-name]").forEach(el => el.textContent = CONFIG.name);
+  document.title = CONFIG.name + " | Finance Portfolio";
+  const links = {
+    email: CONFIG.email ? "mailto:" + CONFIG.email : "",
+    linkedin: CONFIG.linkedin, github: CONFIG.github, resume: CONFIG.resume
+  };
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const v = links[a.dataset.link];
+    if (v) a.href = v; else a.hidden = true;
+  });
+  document.querySelectorAll("[data-email-text]").forEach(el => el.textContent = CONFIG.email);
+  if (!CONFIG.email) document.querySelectorAll("[data-needs=email]").forEach(el => el.hidden = true);
+  const ph = document.getElementById("photo");
+  if (CONFIG.photo){ ph.src = CONFIG.photo; ph.alt = "Portrait of " + CONFIG.name; ph.hidden = false; }
+})();
+
+/* Highlight the section in view */
+(function toc(){
+  const links = [...document.querySelectorAll(".toc a")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        links.forEach(a => a.removeAttribute("aria-current"));
+        const a = map.get(e.target.id);
+        if (a) a.setAttribute("aria-current", "true");
+      }
+    });
+  }, { rootMargin: "-35% 0px -60% 0px" });
+  map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();
+
+</script>
+
+</body>
+</html>
